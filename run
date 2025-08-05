@@ -1,0 +1,12 @@
+#!/bin/bash
+rm -rf build/* bin/*
+mkdir -p build
+cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release
+make -j4
+if [ $? -eq 0 ]; then
+    cd ..
+    ./bin/VirtualMuseum
+else
+    exit 1
+fi 
